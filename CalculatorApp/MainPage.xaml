@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CalculatorApp.UI.MainPage"
+             Title="Calculator"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource PageBackground}">
+
+    <Grid RowDefinitions="*,Auto,4*"
+          Padding="12"
+          RowSpacing="6">
+
+        <!-- ===================== Display ===================== -->
+        <VerticalStackLayout Grid.Row="0"
+                             VerticalOptions="End"
+                             Spacing="2"
+                             Padding="8,0">
+
+            <Grid ColumnDefinitions="Auto,*">
+                <!-- "M" shows when something is stored in memory -->
+                <Label x:Name="MemoryIndicator"
+                       Text="M"
+                       FontSize="14"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource Accent}"
+                       VerticalOptions="Center"
+                       IsVisible="False"
+                       SemanticProperties.Description="Memory contains a value" />
+
+                <Label x:Name="ExpressionLabel"
+                       Grid.Column="1"
+                       Text=""
+                       FontSize="18"
+                       TextColor="{StaticResource SecondaryText}"
+                       HorizontalTextAlignment="End"
+                       LineBreakMode="HeadTruncation"
+                       MaxLines="1"
+                       MinimumHeightRequest="24" />
+            </Grid>
+
+            <Label x:Name="DisplayLabel"
+                   Text="0"
+                   FontSize="56"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource PrimaryText}"
+                   HorizontalTextAlignment="End"
+                   LineBreakMode="HeadTruncation"
+                   MaxLines="1"
+                   SemanticProperties.HeadingLevel="Level1"
+                   SemanticProperties.Hint="Tap to copy the result">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnDisplayTapped" />
+                </Label.GestureRecognizers>
+            </Label>
+        </VerticalStackLayout>
+
+        <!-- ===================== Memory row ===================== -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,*,*,*" ColumnSpacing="6">
+            <Button x:Name="MemoryClearButton"  Grid.Column="0" Text="MC" Style="{StaticResource MemoryKey}" Clicked="OnKeyClicked" SemanticProperties.Description="Memory clear" />
+            <Button x:Name="MemoryRecallButton" Grid.Column="1" Text="MR" Style="{StaticResource MemoryKey}" Clicked="OnKeyClicked" SemanticProperties.Description="Memory recall" />
+            <Button Grid.Column="2" Text="M+" Style="{StaticResource MemoryKey}" Clicked="OnKeyClicked" SemanticProperties.Description="Memory add" />
+            <Button Grid.Column="3" Text="M−" Style="{StaticResource MemoryKey}" Clicked="OnKeyClicked" SemanticProperties.Description="Memory subtract" />
+        </Grid>
+
+        <!-- ===================== Keypad ===================== -->
+        <Grid Grid.Row="2"
+              RowDefinitions="*,*,*,*,*,*"
+              ColumnDefinitions="*,*,*,*"
+              RowSpacing="6"
+              ColumnSpacing="6">
+
+            <!-- Row 0 -->
+            <Button Grid.Row="0" Grid.Column="0" Text="%"   Style="{StaticResource FunctionKey}" Clicked="OnKeyClicked" SemanticProperties.Description="Percent" />
+            <Button Grid.Row="0" Grid.Column="1" Text="CE"  Style="{StaticResource FunctionKey}" Clicked="OnKeyClicked" SemanticProperties.Description="Clear entry" />
+            <Button Grid.Row="0" Grid.Column="2" Text="C"   Style="{StaticResource FunctionKey}" Clicked="OnKeyClicked" SemanticProperties.Description="Clear all" />
+            <Button Grid.Row="0" Grid.Column="3" Text="⌫"   Style="{StaticResource FunctionKey}" Clicked="OnKeyClicked" SemanticProperties.Description="Backspace" />
+
+            <!-- Row 1 -->
+            <Button Grid.Row="1" Grid.Column="0" Text="1/x" Style="{StaticResource FunctionKey}" Clicked="OnKeyClicked" SemanticProperties.Description="Reciprocal" />
+            <Button Grid.Row="1" Grid.Column="1" Text="x²"  Style="{StaticResource FunctionKey}" Clicked="OnKeyClicked" SemanticProperties.Description="Square" />
+            <Button Grid.Row="1" Grid.Column="2" Text="√"   Style="{StaticResource FunctionKey}" Clicked="OnKeyClicked" SemanticProperties.Description="Square root" />
+            <Button Grid.Row="1" Grid.Column="3" Text="÷"   Style="{StaticResource OperatorKey}" Clicked="OnKeyClicked" SemanticProperties.Description="Divide" />
+
+            <!-- Row 2 -->
+            <Button Grid.Row="2" Grid.Column="0" Text="7" Style="{StaticResource DigitKey}" Clicked="OnKeyClicked" />
+            <Button Grid.Row="2" Grid.Column="1" Text="8" Style="{StaticResource DigitKey}" Clicked="OnKeyClicked" />
+            <Button Grid.Row="2" Grid.Column="2" Text="9" Style="{StaticResource DigitKey}" Clicked="OnKeyClicked" />
+            <Button Grid.Row="2" Grid.Column="3" Text="×" Style="{StaticResource OperatorKey}" Clicked="OnKeyClicked" SemanticProperties.Description="Multiply" />
+
+            <!-- Row 3 -->
+            <Button Grid.Row="3" Grid.Column="0" Text="4" Style="{StaticResource DigitKey}" Clicked="OnKeyClicked" />
+            <Button Grid.Row="3" Grid.Column="1" Text="5" Style="{StaticResource DigitKey}" Clicked="OnKeyClicked" />
+            <Button Grid.Row="3" Grid.Column="2" Text="6" Style="{StaticResource DigitKey}" Clicked="OnKeyClicked" />
+            <Button Grid.Row="3" Grid.Column="3" Text="−" Style="{StaticResource OperatorKey}" Clicked="OnKeyClicked" SemanticProperties.Description="Subtract" />
+
+            <!-- Row 4 -->
+            <Button Grid.Row="4" Grid.Column="0" Text="1" Style="{StaticResource DigitKey}" Clicked="OnKeyClicked" />
+            <Button Grid.Row="4" Grid.Column="1" Text="2" Style="{StaticResource DigitKey}" Clicked="OnKeyClicked" />
+            <Button Grid.Row="4" Grid.Column="2" Text="3" Style="{StaticResource DigitKey}" Clicked="OnKeyClicked" />
+            <Button Grid.Row="4" Grid.Column="3" Text="+" Style="{StaticResource OperatorKey}" Clicked="OnKeyClicked" SemanticProperties.Description="Add" />
+
+            <!-- Row 5 -->
+            <Button Grid.Row="5" Grid.Column="0" Text="±" Style="{StaticResource DigitKey}" Clicked="OnKeyClicked" SemanticProperties.Description="Change sign" />
+            <Button Grid.Row="5" Grid.Column="1" Text="0" Style="{StaticResource DigitKey}" Clicked="OnKeyClicked" />
+            <Button Grid.Row="5" Grid.Column="2" Text="." Style="{StaticResource DigitKey}" Clicked="OnKeyClicked" SemanticProperties.Description="Decimal point" />
+            <Button x:Name="EqualsButton"
+                    Grid.Row="5" Grid.Column="3" Text="=" Style="{StaticResource EqualsKey}" Clicked="OnKeyClicked" SemanticProperties.Description="Equals" />
+        </Grid>
+    </Grid>
+</ContentPage>
